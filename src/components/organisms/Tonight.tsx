@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { matchRecipes, type RecipeMatch } from '../lib/matcher'
-import { supabase } from '../lib/supabase'
-import type { Recipe } from '../lib/types'
-import { Message } from './Message'
-import { RecipeCard } from './RecipeCard'
+import { matchRecipes, type RecipeMatch } from '../../lib/matcher'
+import { supabase } from '../../lib/supabase'
+import type { Recipe } from '../../lib/types'
+import { Message } from '../atoms/Message'
+import { RecipeCard } from '../molecules/RecipeCard'
 
 const MAX_MISSING = 2
 

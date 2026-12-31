@@ -1,8 +1,8 @@
 import { useEffect, useState, type SubmitEvent } from 'react'
-import { matchKey, normalize } from '../lib/matcher'
-import { supabase } from '../lib/supabase'
-import { Button } from './Button'
-import { Message } from './Message'
+import { matchKey, normalize } from '../../lib/matcher'
+import { supabase } from '../../lib/supabase'
+import { Button } from '../atoms/Button'
+import { Message } from '../atoms/Message'
 
 type PantryItem = { id: string; name: string }
 

@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
-import { supabase } from '../lib/supabase'
-import type { Recipe } from '../lib/types'
-import { Button } from './Button'
-import { Message } from './Message'
-import { RecipeCard } from './RecipeCard'
+import { supabase } from '../../lib/supabase'
+import type { Recipe } from '../../lib/types'
+import { Button } from '../atoms/Button'
+import { Message } from '../atoms/Message'
+import { RecipeCard } from '../molecules/RecipeCard'
 import { RecipeForm } from './RecipeForm'
 
 export function Recipes() {

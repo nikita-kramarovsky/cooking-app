@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import type { Recipe } from '../lib/types'
+import type { Recipe } from '../../lib/types'
 
 type Props = {
   recipe: Recipe

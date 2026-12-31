@@ -1,8 +1,8 @@
 import { useState, type SubmitEvent } from 'react'
-import { supabase } from '../lib/supabase'
-import { Button } from './Button'
-import { Field } from './Field'
-import { Message } from './Message'
+import { supabase } from '../../lib/supabase'
+import { Button } from '../atoms/Button'
+import { Field } from '../molecules/Field'
+import { Message } from '../atoms/Message'
 
 type Mode = 'signIn' | 'signUp'
 

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
-import { AuthForm } from './components/AuthForm'
-import { Button } from './components/Button'
-import { Pantry } from './components/Pantry'
-import { Recipes } from './components/Recipes'
-import { Tonight } from './components/Tonight'
+import { AuthForm } from './components/organisms/AuthForm'
+import { Button } from './components/atoms/Button'
+import { Pantry } from './components/organisms/Pantry'
+import { Recipes } from './components/organisms/Recipes'
+import { Tonight } from './components/organisms/Tonight'
 import { supabase } from './lib/supabase'
 
 const tabs = ['Tonight', 'Recipes', 'Pantry'] as const

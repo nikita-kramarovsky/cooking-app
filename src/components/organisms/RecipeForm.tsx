@@ -1,10 +1,10 @@
 import { useState, type SubmitEvent } from 'react'
-import { normalize } from '../lib/matcher'
-import { supabase } from '../lib/supabase'
-import type { Recipe } from '../lib/types'
-import { Button } from './Button'
-import { Field, TextAreaField } from './Field'
-import { Message } from './Message'
+import { normalize } from '../../lib/matcher'
+import { supabase } from '../../lib/supabase'
+import type { Recipe } from '../../lib/types'
+import { Button } from '../atoms/Button'
+import { Field, TextAreaField } from '../molecules/Field'
+import { Message } from '../atoms/Message'
 
 type Props = {
   onAdded: (recipe: Recipe) => void
