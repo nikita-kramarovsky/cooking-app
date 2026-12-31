@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { AuthForm } from './components/organisms/AuthForm'
 import { Button } from './components/atoms/Button'
+import { Loading } from './components/atoms/Loading'
 import { Pantry } from './components/organisms/Pantry'
 import { Recipes } from './components/organisms/Recipes'
 import { Tonight } from './components/organisms/Tonight'
@@ -39,6 +40,7 @@ function App() {
         </div>
       </header>
       <main className="mx-auto max-w-2xl px-4 py-6">
+        {session === undefined && <Loading />}
         {session === null && <AuthForm />}
         {session && (
           <>

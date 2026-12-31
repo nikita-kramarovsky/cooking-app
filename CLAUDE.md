@@ -4,7 +4,7 @@ Stack: Vite + React + TypeScript, Tailwind, `@supabase/supabase-js`. Static SPA,
 
 Rules:
 - Components live in atomic folders under `src/components`:
-  - `atoms/`: single styled elements (`Button`, `Message`).
+  - `atoms/`: single styled elements (`Button`, `Loading`, `Message`).
   - `molecules/`: small pieces that make up one unit (`Field`, `RecipeCard`).
   - `organisms/`: full screens and forms that load or save data (`Pantry`, `Tonight`).
   - Import only from the same level or lower, never higher.

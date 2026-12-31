@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import type { Recipe } from '../../lib/types'
 import { Button } from '../atoms/Button'
+import { Loading } from '../atoms/Loading'
 import { Message } from '../atoms/Message'
 import { RecipeCard } from '../molecules/RecipeCard'
 import { RecipeForm } from './RecipeForm'
@@ -49,7 +50,7 @@ export function Recipes() {
       </div>
       {adding && <RecipeForm onAdded={handleAdded} onCancel={() => setAdding(false)} />}
       {error && <Message tone="error" className="mt-2">{error}</Message>}
-      {!recipes && !error && <Message className="mt-4">Loading…</Message>}
+      {!recipes && !error && <Loading className="mt-4" />}
       {recipes?.length === 0 && !adding && (
         <Message className="mt-4">No recipes yet.</Message>
       )}

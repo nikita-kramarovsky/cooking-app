@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { matchRecipes, type RecipeMatch } from '../../lib/matcher'
 import { supabase } from '../../lib/supabase'
 import type { Recipe } from '../../lib/types'
+import { Loading } from '../atoms/Loading'
 import { Message } from '../atoms/Message'
 import { RecipeCard } from '../molecules/RecipeCard'
 
@@ -28,7 +29,7 @@ export function Tonight() {
   }, [])
 
   if (error) return <Message tone="error">{error}</Message>
-  if (!matches) return <Message>Loading…</Message>
+  if (!matches) return <Loading />
   if (matches.length === 0) {
     return <Message>Add some recipes to see what you can cook.</Message>
   }
