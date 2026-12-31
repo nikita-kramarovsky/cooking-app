@@ -47,25 +47,25 @@ export function Recipes() {
           <button
             type="button"
             onClick={() => setAdding(true)}
-            className="rounded bg-emerald-700 px-4 py-2 font-medium text-white hover:bg-emerald-800"
+            className="rounded bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark"
           >
             Add recipe
           </button>
         )}
       </div>
       {adding && <RecipeForm onAdded={handleAdded} onCancel={() => setAdding(false)} />}
-      {error && <p role="alert" className="mt-2 text-sm text-red-700">{error}</p>}
-      {!recipes && !error && <p className="mt-4 text-stone-600">Loading…</p>}
+      {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
+      {!recipes && !error && <p className="mt-4 text-muted">Loading…</p>}
       {recipes?.length === 0 && !adding && (
-        <p className="mt-4 text-stone-600">No recipes yet.</p>
+        <p className="mt-4 text-muted">No recipes yet.</p>
       )}
       <ul className="mt-4 space-y-3">
         {recipes?.map((recipe) => (
-          <li key={recipe.id} className="rounded border border-stone-200 bg-white">
+          <li key={recipe.id} className="rounded border border-line bg-surface">
             <details>
               <summary className="cursor-pointer px-4 py-3 font-medium">
                 {recipe.name}
-                <span className="ml-2 text-sm font-normal text-stone-600">
+                <span className="ml-2 text-sm font-normal text-muted">
                   Serves {recipe.servings}
                 </span>
               </summary>
@@ -75,7 +75,7 @@ export function Recipes() {
                   type="button"
                   aria-label={`Delete ${recipe.name}`}
                   onClick={() => handleDelete(recipe)}
-                  className="text-sm text-red-700 underline"
+                  className="text-sm text-danger underline"
                 >
                   Delete
                 </button>

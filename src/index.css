@@ -1,1 +1,16 @@
 @import "tailwindcss";
+
+/* The app's palette. Change a color here to restyle it everywhere. */
+@theme {
+  --color-page: var(--color-stone-50);
+  --color-surface: var(--color-white);
+  --color-ink: var(--color-stone-900);
+  --color-muted: var(--color-stone-600);
+  --color-subtle: var(--color-stone-500);
+  --color-line: var(--color-stone-200);
+  --color-line-strong: var(--color-stone-300);
+  --color-brand: var(--color-emerald-700);
+  --color-brand-dark: var(--color-emerald-800);
+  --color-danger: var(--color-red-700);
+  --color-warning: var(--color-amber-800);
+}

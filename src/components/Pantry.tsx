@@ -70,33 +70,33 @@ export function Pantry() {
           placeholder="Add an ingredient, e.g. eggs"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="min-w-0 flex-1 rounded border border-stone-300 bg-white px-3 py-2"
+          className="min-w-0 flex-1 rounded border border-line-strong bg-surface px-3 py-2"
         />
         <button
           type="submit"
           disabled={busy || !items || !name.trim()}
-          className="rounded bg-emerald-700 px-4 py-2 font-medium text-white hover:bg-emerald-800 disabled:opacity-50"
+          className="rounded bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark disabled:opacity-50"
         >
           Add
         </button>
       </form>
-      {error && <p role="alert" className="mt-2 text-sm text-red-700">{error}</p>}
-      {!items && !error && <p className="mt-4 text-stone-600">Loading…</p>}
+      {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
+      {!items && !error && <p className="mt-4 text-muted">Loading…</p>}
       {items?.length === 0 && (
-        <p className="mt-4 text-stone-600">Nothing here yet. Add what you have on hand.</p>
+        <p className="mt-4 text-muted">Nothing here yet. Add what you have on hand.</p>
       )}
       <ul className="mt-4 flex flex-wrap gap-2">
         {items?.map((item) => (
           <li
             key={item.id}
-            className="flex items-center gap-2 rounded-full border border-stone-300 bg-white px-3 py-1"
+            className="flex items-center gap-2 rounded-full border border-line-strong bg-surface px-3 py-1"
           >
             {item.name}
             <button
               type="button"
               aria-label={`Remove ${item.name}`}
               onClick={() => handleRemove(item)}
-              className="text-stone-500 hover:text-red-700"
+              className="text-subtle hover:text-danger"
             >
               ×
             </button>

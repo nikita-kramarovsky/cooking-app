@@ -22,15 +22,15 @@ function App() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-stone-50 text-stone-900">
-      <header className="border-b border-stone-200 bg-white">
+    <div className="min-h-screen bg-page text-ink">
+      <header className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-2xl items-center justify-between px-4 py-4">
           <h1 className="text-xl font-semibold">Cook From Your Pantry</h1>
           {session && (
             <button
               type="button"
               onClick={() => supabase.auth.signOut({ scope: 'local' })}
-              className="text-sm text-stone-600 underline"
+              className="text-sm text-muted underline"
             >
               Sign out
             </button>
@@ -41,14 +41,14 @@ function App() {
         {session === null && <AuthForm />}
         {session && (
           <>
-            <nav className="mb-6 flex gap-4 border-b border-stone-200">
+            <nav className="mb-6 flex gap-4 border-b border-line">
               {tabs.map((name) => (
                 <button
                   key={name}
                   type="button"
                   aria-current={tab === name ? 'page' : undefined}
                   onClick={() => setTab(name)}
-                  className="-mb-px border-b-2 border-transparent pb-2 text-stone-600 aria-[current=page]:border-emerald-700 aria-[current=page]:font-medium aria-[current=page]:text-stone-900"
+                  className="-mb-px border-b-2 border-transparent pb-2 text-muted aria-[current=page]:border-brand aria-[current=page]:font-medium aria-[current=page]:text-ink"
                 >
                   {name}
                 </button>

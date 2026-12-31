@@ -46,12 +46,12 @@ export function RecipeForm({ onAdded, onCancel }: Props) {
 
   const labelClass = 'block text-sm font-medium'
   const inputClass =
-    'mt-1 block w-full rounded border border-stone-300 bg-white px-3 py-2 text-base font-normal'
+    'mt-1 block w-full rounded border border-line-strong bg-surface px-3 py-2 text-base font-normal'
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-4 space-y-4 rounded border border-stone-200 bg-white p-4"
+      className="mt-4 space-y-4 rounded border border-line bg-surface p-4"
     >
       <label className={labelClass}>
         Name
@@ -93,16 +93,16 @@ export function RecipeForm({ onAdded, onCancel }: Props) {
           className={inputClass}
         />
       </label>
-      {error && <p role="alert" className="text-sm text-red-700">{error}</p>}
+      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
       <div className="flex gap-4">
         <button
           type="submit"
           disabled={busy}
-          className="rounded bg-emerald-700 px-4 py-2 font-medium text-white hover:bg-emerald-800 disabled:opacity-50"
+          className="rounded bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark disabled:opacity-50"
         >
           Save recipe
         </button>
-        <button type="button" onClick={onCancel} className="text-stone-600 underline">
+        <button type="button" onClick={onCancel} className="text-muted underline">
           Cancel
         </button>
       </div>

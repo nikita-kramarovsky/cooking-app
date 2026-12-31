@@ -26,10 +26,10 @@ export function Tonight() {
     load()
   }, [])
 
-  if (error) return <p role="alert" className="text-sm text-red-700">{error}</p>
-  if (!matches) return <p className="text-stone-600">Loading…</p>
+  if (error) return <p role="alert" className="text-sm text-danger">{error}</p>
+  if (!matches) return <p className="text-muted">Loading…</p>
   if (matches.length === 0) {
-    return <p className="text-stone-600">Add some recipes to see what you can cook.</p>
+    return <p className="text-muted">Add some recipes to see what you can cook.</p>
   }
 
   const ready = matches.filter((match) => match.makeable)
@@ -51,7 +51,7 @@ export function Tonight() {
         matches={almost}
       />
       {hiddenCount > 0 && (
-        <p className="text-sm text-stone-600">
+        <p className="text-sm text-muted">
           {hiddenCount} more {hiddenCount === 1 ? 'recipe is' : 'recipes are'} missing three
           or more ingredients.
         </p>
@@ -70,18 +70,18 @@ function MatchGroup({ title, emptyText, matches }: MatchGroupProps) {
   return (
     <section>
       <h2 className="text-lg font-semibold">{title}</h2>
-      {matches.length === 0 && <p className="mt-2 text-stone-600">{emptyText}</p>}
+      {matches.length === 0 && <p className="mt-2 text-muted">{emptyText}</p>}
       <ul className="mt-3 space-y-3">
         {matches.map(({ recipe, missing }) => (
-          <li key={recipe.id} className="rounded border border-stone-200 bg-white">
+          <li key={recipe.id} className="rounded border border-line bg-surface">
             <details>
               <summary className="cursor-pointer px-4 py-3 font-medium">
                 {recipe.name}
-                <span className="ml-2 text-sm font-normal text-stone-600">
+                <span className="ml-2 text-sm font-normal text-muted">
                   Serves {recipe.servings}
                 </span>
                 {missing.length > 0 && (
-                  <span className="mt-1 block text-sm font-normal text-amber-800">
+                  <span className="mt-1 block text-sm font-normal text-warning">
                     Missing {missing.join(', ')}
                   </span>
                 )}
