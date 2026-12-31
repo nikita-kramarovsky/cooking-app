@@ -46,6 +46,14 @@ export const supabase = {
           }),
       }),
     }),
+    update: (values: Partial<Row>) => ({
+      eq: (_column: 'id', id: string) =>
+        respond(() => {
+          tables[table] = tables[table].map((row) =>
+            row.id === id ? { ...row, ...values } : row,
+          )
+        }),
+    }),
     delete: () => ({
       eq: (_column: 'id', id: string) =>
         respond(() => {
