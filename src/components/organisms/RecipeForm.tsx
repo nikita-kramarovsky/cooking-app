@@ -1,5 +1,5 @@
 import { useState, type SubmitEvent } from 'react'
-import { normalize } from '../../lib/matcher'
+import { normalize } from '../../lib/ingredients'
 import { supabase } from '../../lib/supabase'
 import type { Recipe } from '../../lib/types'
 import { Button } from '../atoms/Button'

@@ -1,5 +1,6 @@
 import { useEffect, useState, type SubmitEvent } from 'react'
-import { matchKey, normalize } from '../../lib/matcher'
+import { normalize } from '../../lib/ingredients'
+import { matchKey } from '../../lib/matcher'
 import { supabase } from '../../lib/supabase'
 import { Button } from '../atoms/Button'
 import { Loading } from '../atoms/Loading'

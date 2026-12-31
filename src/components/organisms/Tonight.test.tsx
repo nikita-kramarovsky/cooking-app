@@ -18,11 +18,11 @@ async function group(title: string) {
 
 describe('Tonight', () => {
   it('groups recipes by how many ingredients are missing', async () => {
-    tables.pantry_items = [{ id: '1', name: 'eggs' }]
+    tables.pantry_items = [{ id: '1', name: 'eggs', amount: 3, unit: '' }]
     tables.recipes = [
       recipe('Stew', ['beef', 'carrots', 'potatoes']),
-      recipe('Pancakes', ['eggs', 'flour', 'milk']),
-      recipe('Boiled eggs', ['egg']),
+      recipe('Pancakes', ['5 eggs', '200 g flour']),
+      recipe('Boiled eggs', ['2 eggs']),
     ]
     render(<Tonight />)
 
@@ -32,7 +32,7 @@ describe('Tonight', () => {
 
     const almost = await group('Almost there')
     expect(almost.getByText('Pancakes')).toBeInTheDocument()
-    expect(almost.getByText('Missing flour, milk')).toBeInTheDocument()
+    expect(almost.getByText('Missing eggs (2 more), flour (200 g)')).toBeInTheDocument()
 
     expect(screen.queryByText('Stew')).not.toBeInTheDocument()
     expect(screen.getByText(/1 more recipe is missing three/)).toBeInTheDocument()

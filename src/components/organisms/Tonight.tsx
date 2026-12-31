@@ -18,13 +18,13 @@ export function Tonight() {
     async function load() {
       const [recipes, pantry] = await Promise.all([
         supabase.from('recipes').select('id, name, servings, ingredients, steps'),
-        supabase.from('pantry_items').select('name'),
+        supabase.from('pantry_items').select('name, amount, unit'),
       ])
       if (recipes.error || pantry.error) {
         setError((recipes.error ?? pantry.error)!.message)
         return
       }
-      setMatches(matchRecipes<Recipe>(recipes.data, pantry.data.map((item) => item.name)))
+      setMatches(matchRecipes<Recipe>(recipes.data, pantry.data))
     }
     load()
   }, [])
