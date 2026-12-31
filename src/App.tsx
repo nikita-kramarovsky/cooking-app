@@ -3,15 +3,15 @@ import type { Session } from '@supabase/supabase-js'
 import { AuthForm } from './components/AuthForm'
 import { Pantry } from './components/Pantry'
 import { Recipes } from './components/Recipes'
+import { Tonight } from './components/Tonight'
 import { supabase } from './lib/supabase'
 
-const tabs = ['Recipes', 'Pantry'] as const
+const tabs = ['Tonight', 'Recipes', 'Pantry'] as const
 
 function App() {
   // undefined while the saved session is loading, null when signed out.
   const [session, setSession] = useState<Session | null | undefined>(undefined)
-
-  const [tab, setTab] = useState<(typeof tabs)[number]>('Recipes')
+  const [tab, setTab] = useState<(typeof tabs)[number]>('Tonight')
 
   useEffect(() => {
     // Fires once on subscribe with the saved session, then on every change.
@@ -54,6 +54,7 @@ function App() {
                 </button>
               ))}
             </nav>
+            {tab === 'Tonight' && <Tonight />}
             {tab === 'Recipes' && <Recipes />}
             {tab === 'Pantry' && <Pantry />}
           </>
