@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { AuthForm } from './components/AuthForm'
+import { Button } from './components/Button'
 import { Pantry } from './components/Pantry'
 import { Recipes } from './components/Recipes'
 import { Tonight } from './components/Tonight'
@@ -27,13 +28,13 @@ function App() {
         <div className="mx-auto flex max-w-2xl items-center justify-between px-4 py-4">
           <h1 className="text-xl font-semibold">Cook From Your Pantry</h1>
           {session && (
-            <button
-              type="button"
+            <Button
+              variant="quiet"
               onClick={() => supabase.auth.signOut({ scope: 'local' })}
-              className="text-sm text-muted underline"
+              className="text-sm"
             >
               Sign out
-            </button>
+            </Button>
           )}
         </div>
       </header>

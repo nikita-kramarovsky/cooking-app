@@ -1,5 +1,6 @@
 import { useState, type SubmitEvent } from 'react'
 import { supabase } from '../lib/supabase'
+import { Button } from './Button'
 
 type Mode = 'signIn' | 'signUp'
 
@@ -77,21 +78,13 @@ export function AuthForm() {
         </label>
         {error && <p role="alert" className="text-sm text-danger">{error}</p>}
         {notice && <p role="status" className="text-sm text-brand-dark">{notice}</p>}
-        <button
-          type="submit"
-          disabled={busy}
-          className="w-full rounded bg-brand px-3 py-2 font-medium text-white hover:bg-brand-dark disabled:opacity-50"
-        >
+        <Button type="submit" disabled={busy} className="w-full">
           {title}
-        </button>
+        </Button>
       </form>
-      <button
-        type="button"
-        onClick={switchMode}
-        className="mt-4 text-sm text-brand-dark underline"
-      >
+      <Button variant="link" onClick={switchMode} className="mt-4 text-sm">
         {signingUp ? 'Have an account? Sign in' : 'New here? Sign up'}
-      </button>
+      </Button>
     </section>
   )
 }

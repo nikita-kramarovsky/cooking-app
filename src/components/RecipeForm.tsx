@@ -2,6 +2,7 @@ import { useState, type SubmitEvent } from 'react'
 import { normalize } from '../lib/matcher'
 import { supabase } from '../lib/supabase'
 import type { Recipe } from '../lib/types'
+import { Button } from './Button'
 
 type Props = {
   onAdded: (recipe: Recipe) => void
@@ -95,16 +96,12 @@ export function RecipeForm({ onAdded, onCancel }: Props) {
       </label>
       {error && <p role="alert" className="text-sm text-danger">{error}</p>}
       <div className="flex gap-4">
-        <button
-          type="submit"
-          disabled={busy}
-          className="rounded bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark disabled:opacity-50"
-        >
+        <Button type="submit" disabled={busy}>
           Save recipe
-        </button>
-        <button type="button" onClick={onCancel} className="text-muted underline">
+        </Button>
+        <Button variant="quiet" onClick={onCancel}>
           Cancel
-        </button>
+        </Button>
       </div>
     </form>
   )

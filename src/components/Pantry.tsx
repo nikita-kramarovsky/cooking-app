@@ -1,6 +1,7 @@
 import { useEffect, useState, type SubmitEvent } from 'react'
 import { matchKey, normalize } from '../lib/matcher'
 import { supabase } from '../lib/supabase'
+import { Button } from './Button'
 
 type PantryItem = { id: string; name: string }
 
@@ -72,13 +73,9 @@ export function Pantry() {
           onChange={(e) => setName(e.target.value)}
           className="min-w-0 flex-1 rounded border border-line-strong bg-surface px-3 py-2"
         />
-        <button
-          type="submit"
-          disabled={busy || !items || !name.trim()}
-          className="rounded bg-brand px-4 py-2 font-medium text-white hover:bg-brand-dark disabled:opacity-50"
-        >
+        <Button type="submit" disabled={busy || !items || !name.trim()}>
           Add
-        </button>
+        </Button>
       </form>
       {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
       {!items && !error && <p className="mt-4 text-muted">Loading…</p>}
