@@ -2,6 +2,10 @@
 
 A personal recipe box that shows what you can cook right now with the ingredients you already have.
 
+**Live app:** https://boisterous-moxie-493549.netlify.app/
+
+Sign up with any email and password. New accounts start with a few recipes and pantry items.
+
 - **Tonight** ranks your recipes: the ones you can make first, then the ones missing one or two ingredients, with what to buy.
 - **Recipes** holds your recipes. Change the servings on any recipe to scale its amounts.
 - **Pantry** lists what you have on hand and how much of it.
