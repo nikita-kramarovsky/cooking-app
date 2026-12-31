@@ -5,6 +5,7 @@ import { Button } from '../atoms/Button'
 import { Loading } from '../atoms/Loading'
 import { Message } from '../atoms/Message'
 import { RecipeCard } from '../molecules/RecipeCard'
+import { ScreenHeader } from '../molecules/ScreenHeader'
 import { RecipeForm } from './RecipeForm'
 
 export function Recipes() {
@@ -44,10 +45,16 @@ export function Recipes() {
 
   return (
     <section>
-      <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold">Recipes</h2>
-        {recipes && !adding && <Button onClick={() => setAdding(true)}>Add recipe</Button>}
-      </div>
+      <ScreenHeader
+        title="Recipes"
+        action={
+          !adding && (
+            <Button disabled={!recipes} onClick={() => setAdding(true)}>
+              Add recipe
+            </Button>
+          )
+        }
+      />
       {adding && <RecipeForm onAdded={handleAdded} onCancel={() => setAdding(false)} />}
       {error && <Message tone="error" className="mt-2">{error}</Message>}
       {!recipes && !error && <Loading className="mt-4" />}

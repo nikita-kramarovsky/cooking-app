@@ -4,6 +4,7 @@ import { supabase } from '../../lib/supabase'
 import { Button } from '../atoms/Button'
 import { Loading } from '../atoms/Loading'
 import { Message } from '../atoms/Message'
+import { ScreenHeader } from '../molecules/ScreenHeader'
 
 type PantryItem = { id: string; name: string }
 
@@ -66,7 +67,7 @@ export function Pantry() {
 
   return (
     <section>
-      <h2 className="text-lg font-semibold">Pantry</h2>
+      <ScreenHeader title="Pantry" />
       <form onSubmit={handleAdd} className="mt-4 flex gap-2">
         <input
           aria-label="Ingredient"

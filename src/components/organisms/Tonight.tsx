@@ -5,6 +5,7 @@ import type { Recipe } from '../../lib/types'
 import { Loading } from '../atoms/Loading'
 import { Message } from '../atoms/Message'
 import { RecipeCard } from '../molecules/RecipeCard'
+import { ScreenHeader } from '../molecules/ScreenHeader'
 
 const MAX_MISSING = 2
 
@@ -28,12 +29,22 @@ export function Tonight() {
     load()
   }, [])
 
-  if (error) return <Message tone="error">{error}</Message>
-  if (!matches) return <Loading />
-  if (matches.length === 0) {
-    return <Message>Add some recipes to see what you can cook.</Message>
-  }
+  return (
+    <section>
+      <ScreenHeader title="Tonight" />
+      <div className="mt-4">
+        {error && <Message tone="error">{error}</Message>}
+        {!matches && !error && <Loading />}
+        {matches?.length === 0 && (
+          <Message>Add some recipes to see what you can cook.</Message>
+        )}
+        {matches && matches.length > 0 && <Matches matches={matches} />}
+      </div>
+    </section>
+  )
+}
 
+function Matches({ matches }: { matches: RecipeMatch<Recipe>[] }) {
   const ready = matches.filter((match) => match.makeable)
   const almost = matches.filter(
     (match) => !match.makeable && match.missing.length <= MAX_MISSING,
@@ -71,7 +82,7 @@ type MatchGroupProps = {
 function MatchGroup({ title, emptyText, matches }: MatchGroupProps) {
   return (
     <section>
-      <h2 className="text-lg font-semibold">{title}</h2>
+      <h3 className="font-semibold">{title}</h3>
       {matches.length === 0 && <Message className="mt-2">{emptyText}</Message>}
       <ul className="mt-3 space-y-3">
         {matches.map(({ recipe, missing }) => (
