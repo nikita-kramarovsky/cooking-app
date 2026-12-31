@@ -50,6 +50,16 @@ export function Pantry() {
     setName('')
   }
 
+  async function handleRemove(item: PantryItem) {
+    setError('')
+    const { error } = await supabase.from('pantry_items').delete().eq('id', item.id)
+    if (error) {
+      setError(error.message)
+      return
+    }
+    setItems((current) => current?.filter(({ id }) => id !== item.id) ?? null)
+  }
+
   return (
     <section>
       <h2 className="text-lg font-semibold">Pantry</h2>
@@ -81,6 +91,14 @@ export function Pantry() {
             className="flex items-center gap-2 rounded-full border border-stone-300 bg-white px-3 py-1"
           >
             {item.name}
+            <button
+              type="button"
+              aria-label={`Remove ${item.name}`}
+              onClick={() => handleRemove(item)}
+              className="text-stone-500 hover:text-red-700"
+            >
+              ×
+            </button>
           </li>
         ))}
       </ul>
