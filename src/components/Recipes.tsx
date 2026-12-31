@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import type { Recipe } from '../lib/types'
 import { Button } from './Button'
-import { RecipeDetails } from './RecipeDetails'
+import { RecipeCard } from './RecipeCard'
 import { RecipeForm } from './RecipeForm'
 
 export function Recipes() {
@@ -54,27 +54,20 @@ export function Recipes() {
       )}
       <ul className="mt-4 space-y-3">
         {recipes?.map((recipe) => (
-          <li key={recipe.id} className="rounded border border-line bg-surface">
-            <details>
-              <summary className="cursor-pointer px-4 py-3 font-medium">
-                {recipe.name}
-                <span className="ml-2 text-sm font-normal text-muted">
-                  Serves {recipe.servings}
-                </span>
-              </summary>
-              <div className="space-y-3 px-4 pb-4">
-                <RecipeDetails recipe={recipe} />
-                <Button
-                  variant="danger"
-                  aria-label={`Delete ${recipe.name}`}
-                  onClick={() => handleDelete(recipe)}
-                  className="text-sm"
-                >
-                  Delete
-                </Button>
-              </div>
-            </details>
-          </li>
+          <RecipeCard
+            key={recipe.id}
+            recipe={recipe}
+            actions={
+              <Button
+                variant="danger"
+                aria-label={`Delete ${recipe.name}`}
+                onClick={() => handleDelete(recipe)}
+                className="text-sm"
+              >
+                Delete
+              </Button>
+            }
+          />
         ))}
       </ul>
     </section>

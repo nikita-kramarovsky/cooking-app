@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { matchRecipes, type RecipeMatch } from '../lib/matcher'
 import { supabase } from '../lib/supabase'
 import type { Recipe } from '../lib/types'
-import { RecipeDetails } from './RecipeDetails'
+import { RecipeCard } from './RecipeCard'
 
 const MAX_MISSING = 2
 
@@ -73,24 +73,7 @@ function MatchGroup({ title, emptyText, matches }: MatchGroupProps) {
       {matches.length === 0 && <p className="mt-2 text-muted">{emptyText}</p>}
       <ul className="mt-3 space-y-3">
         {matches.map(({ recipe, missing }) => (
-          <li key={recipe.id} className="rounded border border-line bg-surface">
-            <details>
-              <summary className="cursor-pointer px-4 py-3 font-medium">
-                {recipe.name}
-                <span className="ml-2 text-sm font-normal text-muted">
-                  Serves {recipe.servings}
-                </span>
-                {missing.length > 0 && (
-                  <span className="mt-1 block text-sm font-normal text-warning">
-                    Missing {missing.join(', ')}
-                  </span>
-                )}
-              </summary>
-              <div className="space-y-3 px-4 pb-4">
-                <RecipeDetails recipe={recipe} />
-              </div>
-            </details>
-          </li>
+          <RecipeCard key={recipe.id} recipe={recipe} missing={missing} />
         ))}
       </ul>
     </section>
