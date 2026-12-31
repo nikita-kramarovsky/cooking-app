@@ -26,20 +26,20 @@ function App() {
   return (
     <div className="min-h-screen bg-page text-ink">
       <header className="border-b border-line bg-surface">
-        <div className="mx-auto flex max-w-2xl items-center justify-between px-4 py-4">
-          <h1 className="text-xl font-semibold">Cook From Your Pantry</h1>
+        <div className="mx-auto flex min-h-15 max-w-2xl items-center justify-between gap-4 px-4">
+          <h1 className="text-lg font-semibold sm:text-xl">Cook From Your Pantry</h1>
           {session && (
             <Button
               variant="quiet"
               onClick={() => supabase.auth.signOut({ scope: 'local' })}
-              className="text-sm"
+              className="shrink-0 text-sm"
             >
               Sign out
             </Button>
           )}
         </div>
       </header>
-      <main className="mx-auto max-w-2xl px-4 py-6">
+      <main className="mx-auto max-w-2xl px-4 py-6 wrap-anywhere">
         {session === undefined && <Loading />}
         {session === null && <AuthForm />}
         {session && (
@@ -51,7 +51,7 @@ function App() {
                   type="button"
                   aria-current={tab === name ? 'page' : undefined}
                   onClick={() => setTab(name)}
-                  className="-mb-px border-b-2 border-transparent pb-2 text-muted aria-[current=page]:border-brand aria-[current=page]:font-medium aria-[current=page]:text-ink"
+                  className="-mb-px h-11 border-b-2 border-transparent text-muted aria-[current=page]:border-brand aria-[current=page]:font-medium aria-[current=page]:text-ink"
                 >
                   {name}
                 </button>

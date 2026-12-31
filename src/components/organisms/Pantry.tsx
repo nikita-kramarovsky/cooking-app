@@ -89,14 +89,14 @@ export function Pantry() {
         {items?.map((item) => (
           <li
             key={item.id}
-            className="flex items-center gap-2 rounded-full border border-line-strong bg-surface px-3 py-1"
+            className="flex items-center rounded-full border border-line-strong bg-surface pl-4"
           >
             {item.name}
             <button
               type="button"
               aria-label={`Remove ${item.name}`}
               onClick={() => handleRemove(item)}
-              className="text-subtle hover:text-danger"
+              className="size-11 shrink-0 text-subtle hover:text-danger"
             >
               ×
             </button>

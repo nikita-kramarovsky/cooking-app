@@ -81,7 +81,7 @@ export function RecipeForm({ onAdded, onCancel }: Props) {
         onChange={(e) => setSteps(e.target.value)}
       />
       {error && <Message tone="error">{error}</Message>}
-      <div className="flex gap-4">
+      <div className="flex items-center gap-4">
         <Button type="submit" disabled={busy}>
           Save recipe
         </Button>

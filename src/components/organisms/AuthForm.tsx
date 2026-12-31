@@ -75,7 +75,7 @@ export function AuthForm() {
           {title}
         </Button>
       </form>
-      <Button variant="link" onClick={switchMode} className="mt-4 text-sm">
+      <Button variant="link" onClick={switchMode} className="mt-1 text-sm">
         {signingUp ? 'Have an account? Sign in' : 'New here? Sign up'}
       </Button>
     </section>
