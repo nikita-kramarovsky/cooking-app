@@ -1,0 +1,10 @@
+# Cooking App — conventions
+
+Stack: Vite + React + TypeScript, Tailwind, `@supabase/supabase-js`. Static SPA, no backend server.
+
+Rules:
+- Components stay flat in `src/components`.
+- The matcher is a **pure function** in `src/lib/matcher.ts`. Keep it pure and testable.
+- Supabase client in `src/lib/supabase.ts`, reads `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` from env.
+- No extra state libraries (no Redux, no React Query). React state + Supabase.
+- Keep it simple. This is a small, focused build.
