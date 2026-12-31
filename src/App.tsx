@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { AuthForm } from './components/AuthForm'
+import { Pantry } from './components/Pantry'
 import { supabase } from './lib/supabase'
 
 function App() {
@@ -33,9 +34,7 @@ function App() {
       </header>
       <main className="mx-auto max-w-2xl px-4 py-6">
         {session === null && <AuthForm />}
-        {session && (
-          <p className="text-stone-600">Signed in as {session.user.email}</p>
-        )}
+        {session && <Pantry />}
       </main>
     </div>
   )
