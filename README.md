@@ -49,6 +49,10 @@ You need Node 22 and a [Supabase](https://supabase.com) project.
 
 The tests use an in-memory fake of Supabase, so they need no project or keys. They do not cover the SQL in `supabase/migrations`.
 
+## Deploying
+
+`netlify.toml` holds the build settings for Netlify. Import the repository there and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` as environment variables before the first deploy. They are read at build time, so redeploy after changing them.
+
 ## How it is organized
 
 | Path | Contents |
