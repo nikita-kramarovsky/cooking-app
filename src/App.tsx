@@ -2,11 +2,16 @@ import { useEffect, useState } from 'react'
 import type { Session } from '@supabase/supabase-js'
 import { AuthForm } from './components/AuthForm'
 import { Pantry } from './components/Pantry'
+import { Recipes } from './components/Recipes'
 import { supabase } from './lib/supabase'
+
+const tabs = ['Recipes', 'Pantry'] as const
 
 function App() {
   // undefined while the saved session is loading, null when signed out.
   const [session, setSession] = useState<Session | null | undefined>(undefined)
+
+  const [tab, setTab] = useState<(typeof tabs)[number]>('Recipes')
 
   useEffect(() => {
     // Fires once on subscribe with the saved session, then on every change.
@@ -34,7 +39,25 @@ function App() {
       </header>
       <main className="mx-auto max-w-2xl px-4 py-6">
         {session === null && <AuthForm />}
-        {session && <Pantry />}
+        {session && (
+          <>
+            <nav className="mb-6 flex gap-4 border-b border-stone-200">
+              {tabs.map((name) => (
+                <button
+                  key={name}
+                  type="button"
+                  aria-current={tab === name ? 'page' : undefined}
+                  onClick={() => setTab(name)}
+                  className="-mb-px border-b-2 border-transparent pb-2 text-stone-600 aria-[current=page]:border-emerald-700 aria-[current=page]:font-medium aria-[current=page]:text-stone-900"
+                >
+                  {name}
+                </button>
+              ))}
+            </nav>
+            {tab === 'Recipes' && <Recipes />}
+            {tab === 'Pantry' && <Pantry />}
+          </>
+        )}
       </main>
     </div>
   )
