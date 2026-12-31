@@ -54,6 +54,7 @@ export function AuthForm() {
       <form onSubmit={handleSubmit} className="mt-4 space-y-4">
         <Field
           label="Email"
+          name="email"
           type="email"
           autoComplete="email"
           required
@@ -62,6 +63,8 @@ export function AuthForm() {
         />
         <Field
           label="Password"
+          name="password"
+          hint={signingUp ? 'At least 6 characters' : undefined}
           type="password"
           autoComplete={signingUp ? 'new-password' : 'current-password'}
           minLength={signingUp ? 6 : undefined}

@@ -71,6 +71,9 @@ export function Pantry() {
       <form onSubmit={handleAdd} className="mt-4 flex gap-2">
         <input
           aria-label="Ingredient"
+          name="ingredient"
+          autoComplete="off"
+          autoCapitalize="none"
           placeholder="Add an ingredient, e.g. eggs"
           value={name}
           onChange={(e) => setName(e.target.value)}

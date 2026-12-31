@@ -54,12 +54,15 @@ export function RecipeForm({ onAdded, onCancel }: Props) {
     >
       <Field
         label="Name"
+        name="recipe-name"
+        autoComplete="off"
         required
         value={name}
         onChange={(e) => setName(e.target.value)}
       />
       <Field
         label="Servings"
+        name="servings"
         type="number"
         min={1}
         required
@@ -68,6 +71,8 @@ export function RecipeForm({ onAdded, onCancel }: Props) {
       />
       <TextAreaField
         label="Ingredients, one per line, without quantities"
+        name="ingredients"
+        autoCapitalize="none"
         rows={5}
         required
         placeholder={'eggs\nbutter\nflour'}
@@ -76,6 +81,7 @@ export function RecipeForm({ onAdded, onCancel }: Props) {
       />
       <TextAreaField
         label="Steps"
+        name="steps"
         rows={5}
         value={steps}
         onChange={(e) => setSteps(e.target.value)}
