@@ -71,9 +71,9 @@ Recipe ingredients are typed one per line, with an optional amount: `200 g flour
 - An ingredient counts as covered if either side has no amount, or if the units can't be compared, such as cloves and grams.
 - Tonight groups recipes by their saved servings. Changing the servings on a card updates its missing list but does not move it.
 
-## Choices beyond the spec
+## Design choices
 
-- **Amounts and scaling.** Recipe amounts stay inside the spec's `ingredients text[]`. The pantry gained `amount` and `unit` columns.
+- **Amounts and scaling.** Recipe amounts are part of each line in `ingredients text[]`, so adding a recipe stays quick. The pantry has `amount` and `unit` columns.
 - **Starter data.** New accounts get five recipes and four pantry items, so Tonight is useful from the start.
 - **Deleting recipes.** Added so that starter recipes can be removed.
 - **"A couple of ingredients short"** means one or two. Recipes missing more are counted but not listed.
