@@ -1,5 +1,5 @@
 import { useEffect, useState, type SubmitEvent } from 'react'
-import { normalize } from '../lib/matcher'
+import { matchKey, normalize } from '../lib/matcher'
 import { supabase } from '../lib/supabase'
 
 type PantryItem = { id: string; name: string }
@@ -26,8 +26,9 @@ export function Pantry() {
     event.preventDefault()
     const newName = normalize(name)
     if (!newName || !items) return
-    if (items.some((item) => normalize(item.name) === newName)) {
-      setError(`"${newName}" is already in your pantry.`)
+    const existing = items.find((item) => matchKey(item.name) === matchKey(newName))
+    if (existing) {
+      setError(`"${existing.name}" is already in your pantry.`)
       return
     }
 
