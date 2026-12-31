@@ -52,7 +52,7 @@ export function Tonight() {
       />
       {hiddenCount > 0 && (
         <p className="text-sm text-stone-600">
-          {hiddenCount} more {hiddenCount === 1 ? 'recipe needs' : 'recipes need'} three
+          {hiddenCount} more {hiddenCount === 1 ? 'recipe is' : 'recipes are'} missing three
           or more ingredients.
         </p>
       )}
