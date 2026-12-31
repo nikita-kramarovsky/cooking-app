@@ -27,6 +27,17 @@ export function Recipes() {
     setAdding(false)
   }
 
+  async function handleDelete(recipe: Recipe) {
+    if (!window.confirm(`Delete "${recipe.name}"?`)) return
+    setError('')
+    const { error } = await supabase.from('recipes').delete().eq('id', recipe.id)
+    if (error) {
+      setError(error.message)
+      return
+    }
+    setRecipes((current) => current?.filter(({ id }) => id !== recipe.id) ?? null)
+  }
+
   return (
     <section>
       <div className="flex items-center justify-between">
@@ -64,6 +75,14 @@ export function Recipes() {
                   ))}
                 </ul>
                 {recipe.steps && <p className="whitespace-pre-wrap">{recipe.steps}</p>}
+                <button
+                  type="button"
+                  aria-label={`Delete ${recipe.name}`}
+                  onClick={() => handleDelete(recipe)}
+                  className="text-sm text-red-700 underline"
+                >
+                  Delete
+                </button>
               </div>
             </details>
           </li>
