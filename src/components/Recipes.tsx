@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import type { Recipe } from '../lib/types'
+import { RecipeDetails } from './RecipeDetails'
 import { RecipeForm } from './RecipeForm'
 
 export function Recipes() {
@@ -69,12 +70,7 @@ export function Recipes() {
                 </span>
               </summary>
               <div className="space-y-3 px-4 pb-4">
-                <ul className="list-disc pl-5">
-                  {recipe.ingredients.map((ingredient) => (
-                    <li key={ingredient}>{ingredient}</li>
-                  ))}
-                </ul>
-                {recipe.steps && <p className="whitespace-pre-wrap">{recipe.steps}</p>}
+                <RecipeDetails recipe={recipe} />
                 <button
                   type="button"
                   aria-label={`Delete ${recipe.name}`}
