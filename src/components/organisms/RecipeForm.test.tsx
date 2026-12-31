@@ -25,11 +25,11 @@ describe('RecipeForm', () => {
   })
 
   it('saves the recipe with a clean ingredient list', async () => {
-    await fillAndSave('Eggs{enter} flour {enter}{enter}EGGS')
+    await fillAndSave('2 Eggs{enter} 200 g flour {enter}{enter}2 EGGS')
     const recipe = {
       name: 'Pancakes',
       servings: 4,
-      ingredients: ['eggs', 'flour'],
+      ingredients: ['2 eggs', '200 g flour'],
       steps: 'Mix.\nFry.',
     }
     expect(tables.recipes).toEqual([expect.objectContaining(recipe)])

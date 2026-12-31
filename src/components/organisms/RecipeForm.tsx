@@ -70,12 +70,12 @@ export function RecipeForm({ onAdded, onCancel }: Props) {
         onChange={(e) => setServings(e.target.value)}
       />
       <TextAreaField
-        label="Ingredients, one per line, without quantities"
+        label="Ingredients, one per line, with amounts for these servings"
         name="ingredients"
         autoCapitalize="none"
         rows={5}
         required
-        placeholder={'eggs\nbutter\nflour'}
+        placeholder={'2 eggs\n200 g flour\nsalt'}
         value={ingredientText}
         onChange={(e) => setIngredientText(e.target.value)}
       />
