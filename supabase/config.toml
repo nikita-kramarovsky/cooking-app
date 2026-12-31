@@ -1,0 +1,5 @@
+project_id = "cooking-app"
+
+[auth.email]
+# New accounts are signed in immediately, with no confirmation email.
+enable_confirmations = false
