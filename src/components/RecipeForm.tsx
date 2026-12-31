@@ -3,6 +3,7 @@ import { normalize } from '../lib/matcher'
 import { supabase } from '../lib/supabase'
 import type { Recipe } from '../lib/types'
 import { Button } from './Button'
+import { Field, TextAreaField } from './Field'
 import { Message } from './Message'
 
 type Props = {
@@ -46,55 +47,39 @@ export function RecipeForm({ onAdded, onCancel }: Props) {
     else onAdded(data)
   }
 
-  const labelClass = 'block text-sm font-medium'
-  const inputClass =
-    'mt-1 block w-full rounded border border-line-strong bg-surface px-3 py-2 text-base font-normal'
-
   return (
     <form
       onSubmit={handleSubmit}
       className="mt-4 space-y-4 rounded border border-line bg-surface p-4"
     >
-      <label className={labelClass}>
-        Name
-        <input
-          required
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          className={inputClass}
-        />
-      </label>
-      <label className={labelClass}>
-        Servings
-        <input
-          type="number"
-          min={1}
-          required
-          value={servings}
-          onChange={(e) => setServings(e.target.value)}
-          className={inputClass}
-        />
-      </label>
-      <label className={labelClass}>
-        Ingredients, one per line, without quantities
-        <textarea
-          rows={5}
-          required
-          placeholder={'eggs\nbutter\nflour'}
-          value={ingredientText}
-          onChange={(e) => setIngredientText(e.target.value)}
-          className={inputClass}
-        />
-      </label>
-      <label className={labelClass}>
-        Steps
-        <textarea
-          rows={5}
-          value={steps}
-          onChange={(e) => setSteps(e.target.value)}
-          className={inputClass}
-        />
-      </label>
+      <Field
+        label="Name"
+        required
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+      <Field
+        label="Servings"
+        type="number"
+        min={1}
+        required
+        value={servings}
+        onChange={(e) => setServings(e.target.value)}
+      />
+      <TextAreaField
+        label="Ingredients, one per line, without quantities"
+        rows={5}
+        required
+        placeholder={'eggs\nbutter\nflour'}
+        value={ingredientText}
+        onChange={(e) => setIngredientText(e.target.value)}
+      />
+      <TextAreaField
+        label="Steps"
+        rows={5}
+        value={steps}
+        onChange={(e) => setSteps(e.target.value)}
+      />
       {error && <Message tone="error">{error}</Message>}
       <div className="flex gap-4">
         <Button type="submit" disabled={busy}>

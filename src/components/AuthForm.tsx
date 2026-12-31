@@ -1,6 +1,7 @@
 import { useState, type SubmitEvent } from 'react'
 import { supabase } from '../lib/supabase'
 import { Button } from './Button'
+import { Field } from './Field'
 import { Message } from './Message'
 
 type Mode = 'signIn' | 'signUp'
@@ -47,36 +48,27 @@ export function AuthForm() {
     setNotice('')
   }
 
-  const inputClass =
-    'mt-1 block w-full rounded border border-line-strong bg-surface px-3 py-2'
-
   return (
     <section className="mx-auto max-w-sm">
       <h2 className="text-lg font-semibold">{title}</h2>
       <form onSubmit={handleSubmit} className="mt-4 space-y-4">
-        <label className="block text-sm font-medium">
-          Email
-          <input
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            className={inputClass}
-          />
-        </label>
-        <label className="block text-sm font-medium">
-          Password
-          <input
-            type="password"
-            autoComplete={signingUp ? 'new-password' : 'current-password'}
-            minLength={signingUp ? 6 : undefined}
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            className={inputClass}
-          />
-        </label>
+        <Field
+          label="Email"
+          type="email"
+          autoComplete="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <Field
+          label="Password"
+          type="password"
+          autoComplete={signingUp ? 'new-password' : 'current-password'}
+          minLength={signingUp ? 6 : undefined}
+          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
         {error && <Message tone="error">{error}</Message>}
         {notice && <Message tone="success">{notice}</Message>}
         <Button type="submit" disabled={busy} className="w-full">
