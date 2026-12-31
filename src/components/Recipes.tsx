@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from '../lib/supabase'
 import type { Recipe } from '../lib/types'
 import { Button } from './Button'
+import { Message } from './Message'
 import { RecipeCard } from './RecipeCard'
 import { RecipeForm } from './RecipeForm'
 
@@ -47,10 +48,10 @@ export function Recipes() {
         {recipes && !adding && <Button onClick={() => setAdding(true)}>Add recipe</Button>}
       </div>
       {adding && <RecipeForm onAdded={handleAdded} onCancel={() => setAdding(false)} />}
-      {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
-      {!recipes && !error && <p className="mt-4 text-muted">Loading…</p>}
+      {error && <Message tone="error" className="mt-2">{error}</Message>}
+      {!recipes && !error && <Message className="mt-4">Loading…</Message>}
       {recipes?.length === 0 && !adding && (
-        <p className="mt-4 text-muted">No recipes yet.</p>
+        <Message className="mt-4">No recipes yet.</Message>
       )}
       <ul className="mt-4 space-y-3">
         {recipes?.map((recipe) => (

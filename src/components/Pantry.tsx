@@ -2,6 +2,7 @@ import { useEffect, useState, type SubmitEvent } from 'react'
 import { matchKey, normalize } from '../lib/matcher'
 import { supabase } from '../lib/supabase'
 import { Button } from './Button'
+import { Message } from './Message'
 
 type PantryItem = { id: string; name: string }
 
@@ -77,10 +78,10 @@ export function Pantry() {
           Add
         </Button>
       </form>
-      {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
-      {!items && !error && <p className="mt-4 text-muted">Loading…</p>}
+      {error && <Message tone="error" className="mt-2">{error}</Message>}
+      {!items && !error && <Message className="mt-4">Loading…</Message>}
       {items?.length === 0 && (
-        <p className="mt-4 text-muted">Nothing here yet. Add what you have on hand.</p>
+        <Message className="mt-4">Nothing here yet. Add what you have on hand.</Message>
       )}
       <ul className="mt-4 flex flex-wrap gap-2">
         {items?.map((item) => (

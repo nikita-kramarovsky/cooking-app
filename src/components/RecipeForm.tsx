@@ -3,6 +3,7 @@ import { normalize } from '../lib/matcher'
 import { supabase } from '../lib/supabase'
 import type { Recipe } from '../lib/types'
 import { Button } from './Button'
+import { Message } from './Message'
 
 type Props = {
   onAdded: (recipe: Recipe) => void
@@ -94,7 +95,7 @@ export function RecipeForm({ onAdded, onCancel }: Props) {
           className={inputClass}
         />
       </label>
-      {error && <p role="alert" className="text-sm text-danger">{error}</p>}
+      {error && <Message tone="error">{error}</Message>}
       <div className="flex gap-4">
         <Button type="submit" disabled={busy}>
           Save recipe

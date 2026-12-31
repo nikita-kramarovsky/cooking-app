@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { matchRecipes, type RecipeMatch } from '../lib/matcher'
 import { supabase } from '../lib/supabase'
 import type { Recipe } from '../lib/types'
+import { Message } from './Message'
 import { RecipeCard } from './RecipeCard'
 
 const MAX_MISSING = 2
@@ -26,10 +27,10 @@ export function Tonight() {
     load()
   }, [])
 
-  if (error) return <p role="alert" className="text-sm text-danger">{error}</p>
-  if (!matches) return <p className="text-muted">Loading…</p>
+  if (error) return <Message tone="error">{error}</Message>
+  if (!matches) return <Message>Loading…</Message>
   if (matches.length === 0) {
-    return <p className="text-muted">Add some recipes to see what you can cook.</p>
+    return <Message>Add some recipes to see what you can cook.</Message>
   }
 
   const ready = matches.filter((match) => match.makeable)
@@ -51,10 +52,10 @@ export function Tonight() {
         matches={almost}
       />
       {hiddenCount > 0 && (
-        <p className="text-sm text-muted">
+        <Message className="text-sm">
           {hiddenCount} more {hiddenCount === 1 ? 'recipe is' : 'recipes are'} missing three
           or more ingredients.
-        </p>
+        </Message>
       )}
     </div>
   )
@@ -70,7 +71,7 @@ function MatchGroup({ title, emptyText, matches }: MatchGroupProps) {
   return (
     <section>
       <h2 className="text-lg font-semibold">{title}</h2>
-      {matches.length === 0 && <p className="mt-2 text-muted">{emptyText}</p>}
+      {matches.length === 0 && <Message className="mt-2">{emptyText}</Message>}
       <ul className="mt-3 space-y-3">
         {matches.map(({ recipe, missing }) => (
           <RecipeCard key={recipe.id} recipe={recipe} missing={missing} />
